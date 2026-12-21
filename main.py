@@ -1,10 +1,10 @@
-"""Toddler's one-line negotiation — make.fun text entry.
+"""One-line toddler negotiation for make.fun (120-character cap).
 
-One line, at most 120 characters: a toddler bargaining for two
-stories. The leverage is immediate and household-sized — a dinosaur
-roar loud enough to wake the baby sister who has only just fallen
-asleep. The toddler grammar in "she just sleeped" keeps the voice
-in the child's mouth, and the stakes land in the final clause.
+The bargain is small and total: two stories, or a dinosaur roar
+that wakes the baby sister who has only just fallen asleep.
+"She just sleeped" keeps the grammar in the toddler's mouth, and
+the final clause is where the stakes land — waking her costs Mama
+the whole evening she just won back, and the toddler knows it.
 """
 
 import os
@@ -33,7 +33,7 @@ def check(entry: str) -> None:
         f"{len(entry)} chars, expected {EXPECTED_CHARS}"
     )
     assert entry.startswith("Mama,"), "the negotiation must open on Mama"
-    # The bargain: a demand, an "or", then the threatened consequence.
+    # Structure: demand, the "or" hinge, then the threatened consequence.
     demand, separator, threat = entry.partition(" or ")
     assert separator, "missing the 'or' that makes it a negotiation"
     assert "two stories" in demand, "demand must be two stories"
@@ -49,8 +49,8 @@ def check(entry: str) -> None:
 def main() -> None:
     check(ENTRY)
 
-    # If the checked-in entry.txt sits beside this file, it must match
-    # the validated line exactly (single line, trailing newline).
+    # The checked-in entry.txt beside this file must match the
+    # validated line exactly (single line, trailing newline).
     local_entry = Path(__file__).resolve().parent / "entry.txt"
     if local_entry.exists():
         on_disk = local_entry.read_text(encoding="utf-8")
